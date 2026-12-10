@@ -4,8 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Resume of Nazrawi Gedion, backend developer specializing in Go, APIs, and microservices.">
-  <title>Nazrawi Gedion | Go Backend Developer</title>
+  <meta name="description" content="Resume of Nazrawi Gedion, a Go, Python, and Rust backend developer based in Addis Ababa, Ethiopia, specializing in APIs and microservices.">
+  <meta name="author" content="Nazrawi Gedion">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://nazrawigedion123.github.io/cv/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Nazrawi Gedion | Go, Python &amp; Rust Backend Developer in Ethiopia">
+  <meta property="og:description" content="Resume of a backend developer in Addis Ababa, Ethiopia, specializing in Go, Python, Rust, APIs, and microservices.">
+  <meta property="og:url" content="https://nazrawigedion123.github.io/cv/">
+  <title>Go, Python &amp; Rust Backend Developer in Addis Ababa, Ethiopia | Nazrawi Gedion</title>
   <style>
     :root {
       --ink: #172033;
@@ -87,6 +94,23 @@
     .tech { color: var(--muted); font-size: 9pt; }
     .education-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
     .note { color: var(--muted); font-size: 8.5pt; margin-top: 9px; }
+    .print-actions {
+      width: min(900px, calc(100% - 32px));
+      margin: 18px auto -12px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .print-button {
+      border: 0;
+      border-radius: 5px;
+      padding: 10px 16px;
+      color: #fff;
+      background: var(--accent);
+      font: 600 10pt Arial, Helvetica, sans-serif;
+      cursor: pointer;
+    }
+    .print-button:hover { background: #10556c; }
+    .print-button:focus-visible { outline: 3px solid #8bc6da; outline-offset: 2px; }
     @media (max-width: 650px) {
       .resume { width: 100%; margin: 0; padding: 26px 22px; box-shadow: none; }
       .skills { grid-template-columns: 1fr; }
@@ -94,16 +118,34 @@
     }
     @media print {
       @page { size: A4; margin: 12mm; }
-      body { background: #fff; font-size: 9.5pt; }
+      html, body { width: 100%; height: auto; }
+      body { background: #fff; font-size: 8pt; line-height: 1.25; }
       .resume { width: 100%; margin: 0; padding: 0; box-shadow: none; }
       a { text-decoration: none; }
-      section { margin-top: 13px; }
-      .job { margin-bottom: 10px; }
+      header { padding-bottom: 9px; margin-bottom: 9px; }
+      h1 { font-size: 22pt; }
+      .headline { font-size: 10pt; margin-bottom: 5px; }
+      .contact { gap: 2px 9px; font-size: 7.5pt; }
+      section { margin-top: 8px; }
+      h2 { font-size: 8.5pt; margin-bottom: 4px; padding-bottom: 2px; }
+      .summary { font-size: 8pt; }
+      .job { margin-bottom: 5px; }
+      .job-heading { margin-bottom: 1px; }
+      .role { font-size: 8.2pt; }
+      .date, .tech { font-size: 7.4pt; }
+      ul { margin-top: 2px; padding-left: 14px; }
+      li { margin-bottom: 1px; }
+      .skills { gap: 2px 12px; }
+      .skill-row strong { min-width: 94px; }
+      .project { margin-bottom: 4px; }
       .no-print { display: none; }
     }
   </style>
 </head>
 <body>
+  <div class="print-actions no-print">
+    <button class="print-button" type="button" onclick="window.print()">Save as PDF</button>
+  </div>
   <main class="resume">
     <header>
       <h1>Nazrawi Gedion</h1>
