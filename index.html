@@ -100,6 +100,25 @@
       display: flex;
       justify-content: flex-end;
     }
+    .resume-tabs {
+      width: min(900px, calc(100% - 32px));
+      margin: 18px auto -10px;
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .resume-tab {
+      border: 0;
+      border-bottom: 3px solid transparent;
+      padding: 9px 13px;
+      color: var(--muted);
+      background: transparent;
+      font: 600 10pt Arial, Helvetica, sans-serif;
+      cursor: pointer;
+    }
+    .resume-tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+    .resume-tab:focus-visible { outline: 3px solid #8bc6da; outline-offset: 2px; }
+    .resume[hidden] { display: none; }
     .print-button {
       border: 0;
       border-radius: 5px;
@@ -113,6 +132,7 @@
     .print-button:focus-visible { outline: 3px solid #8bc6da; outline-offset: 2px; }
     @media (max-width: 650px) {
       .resume { width: 100%; margin: 0; padding: 26px 22px; box-shadow: none; }
+      .resume-tabs { width: 100%; margin: 0; padding: 0 16px; }
       .skills { grid-template-columns: 1fr; }
       h1 { font-size: 23pt; }
     }
@@ -146,7 +166,11 @@
   <div class="print-actions no-print">
     <button class="print-button" type="button" onclick="window.print()">Save as PDF</button>
   </div>
-  <main class="resume">
+  <nav class="resume-tabs no-print" role="tablist" aria-label="Resume versions">
+    <button class="resume-tab" id="backend-tab" type="button" role="tab" aria-selected="true" aria-controls="backend-resume" data-resume-tab="backend">Backend Developer</button>
+    <button class="resume-tab" id="fullstack-tab" type="button" role="tab" aria-selected="false" aria-controls="fullstack-resume" data-resume-tab="fullstack" tabindex="-1">Full-Stack Software Engineer</button>
+  </nav>
+  <main class="resume" id="backend-resume" role="tabpanel" aria-labelledby="backend-tab" data-resume="backend">
     <header>
       <h1>Nazrawi Gedion</h1>
       <p class="headline">Go Backend Developer | APIs &amp; Microservices</p>
@@ -271,6 +295,122 @@
     </section>
 
   </main>
+  <main class="resume" id="fullstack-resume" role="tabpanel" aria-labelledby="fullstack-tab" data-resume="fullstack" hidden>
+    <header>
+      <h1>Nazrawi Gedion</h1>
+      <p class="headline">Full-Stack Software Engineer | Web Applications &amp; APIs</p>
+      <div class="contact">
+        <span>Addis Ababa, Ethiopia</span>
+        <span>+251 954 988 574</span>
+        <span><a href="mailto:nazrawi.gedionte@gmail.com">nazrawi.gedionte@gmail.com</a></span>
+        <span class="links"><a href="https://github.com/nazrawigedion123">GitHub</a></span>
+        <span class="links"><a href="https://www.linkedin.com/in/nazrawi-gedion-121241378/">LinkedIn</a></span>
+        <span class="links"><a href="https://nazrawigedion123.github.io/portfolio/">Portfolio</a></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Professional Summary</h2>
+      <p class="summary">
+        Full-stack software engineer with experience contributing to web applications across frontend and backend layers.
+        Builds user-facing interfaces with React and Vue, and develops API-driven services with Go and Python.
+        Experienced integrating client applications with REST APIs, relational and document databases, and external services.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills">
+        <div class="skill-row"><strong>Frontend</strong> React, Vue.js, JavaScript, HTML, CSS</div>
+        <div class="skill-row"><strong>Backend</strong> Go, Python, Rust, Gin, Echo, Django, FastAPI</div>
+        <div class="skill-row"><strong>APIs</strong> REST, gRPC, service integration</div>
+        <div class="skill-row"><strong>Databases</strong> PostgreSQL, MySQL, MongoDB, SQLite</div>
+        <div class="skill-row"><strong>Tools</strong> Git, GitHub Actions, Docker, Linux, CI/CD</div>
+        <div class="skill-row"><strong>Auth</strong> JWT, OAuth 2.0, social authentication</div>
+        <div class="skill-row"><strong>Other</strong> Odoo customization and deployment</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+      <div class="job">
+        <div class="job-heading">
+          <div><span class="role">Go Developer</span> <span class="company">| OneTap Technology</span></div>
+          <span class="date">Jun 2025 – Present</span>
+        </div>
+        <ul>
+          <li>Develop and maintain Go microservices supporting an administrative portal for USSD-based services.</li>
+          <li>Build backend APIs and gateway functionality that connect internal services with external financial systems.</li>
+          <li>Collaborate with frontend, DevOps, and QA colleagues to integrate, test, and deploy backend services.</li>
+          <li>Apply maintainable design, consistent error handling, and security-conscious implementation practices.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-heading">
+          <div><span class="role">Backend Developer (Contract / Part-Time)</span> <span class="company">| BDN</span></div>
+          <span class="date">Sep 2024 – Present*</span>
+        </div>
+        <ul>
+          <li>Develop backend applications using Go/Gin and Django, including REST APIs for frontend integration.</li>
+          <li>Contribute to an eLearning platform using Go and React, supporting backend and client-server integration.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-heading">
+          <div><span class="role">Associate Technical Consultant (Odoo)</span> <span class="company">| Business Computing Services</span></div>
+          <span class="date">May 2022 – Nov 2024</span>
+        </div>
+        <ul>
+          <li>Customized Odoo Sales, Inventory, Accounting, and CRM modules to support client business workflows.</li>
+          <li>Supported EPHARM deployment, including system setup, data migration, user training, and go-live activities.</li>
+          <li>Gathered requirements, performed gap analysis, and delivered tailored configuration, enhancements, and documentation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+      <div class="project">
+        <div><span class="project-title">TgCommerce</span> <span class="tech">| Django REST Framework, React, Telegram</span></div>
+        <p>Multi-tenant e-commerce application integrating a web dashboard with Telegram bot workflows for product and order management.</p>
+        <p class="links"><a href="https://github.com/BDNsys/ecommerse-telegram">github.com/BDNsys/ecommerse-telegram</a></p>
+      </div>
+      <div class="project">
+        <div><span class="project-title">Todo or Not Todo</span> <span class="tech">| Tauri v2, Rust, Vue 3, SQLite</span></div>
+        <p>Cross-platform task application using a Rust backend library and a Vue-based interface.</p>
+        <p class="links"><a href="https://github.com/nazrawigedion123/todo-or-not-todo">github.com/nazrawigedion123/todo-or-not-todo</a></p>
+      </div>
+      <div class="project">
+        <div><span class="project-title">P2P Networking / Chat Application</span> <span class="tech">| Go, libp2p, SQLite</span></div>
+        <p>Peer-to-peer networking project combining libp2p communication with a Go-based VPN tunnel.</p>
+        <p class="links"><a href="https://github.com/nazrawigedion123/libp2pchat">github.com/nazrawigedion123/libp2pchat</a></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="education-line">
+        <div><strong>BSc in Computer Science</strong> | University of Gondar</div>
+        <span class="date">2018 – 2021</span>
+      </div>
+      <p class="company">Gondar, Ethiopia</p>
+    </section>
+  </main>
+  <script>
+    const resumeTabs = document.querySelectorAll('[data-resume-tab]');
+    const resumes = document.querySelectorAll('[data-resume]');
+    resumeTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.dataset.resumeTab;
+        resumeTabs.forEach((item) => {
+          const active = item === tab;
+          item.setAttribute('aria-selected', String(active));
+          item.tabIndex = active ? 0 : -1;
+        });
+        resumes.forEach((resume) => { resume.hidden = resume.dataset.resume !== selected; });
+      });
+    });
+  </script>
 </body>
 </html>
 
